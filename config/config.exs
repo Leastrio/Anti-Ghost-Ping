@@ -15,12 +15,7 @@ config :anti_ghost_ping, AntiGhostPing.Repo,
   hostname: "127.0.0.1"
 
 config :nostrum,
-  num_shards: :auto,
-  gateway_intents: [
-    :message_content,
-    :guilds,
-    :guild_messages
-  ],
+  ffmpeg: nil,
   caches: %{
     presences: Nostrum.Cache.PresenceCache.NoOp,
     guilds: Nostrum.Cache.GuildCache.Mnesia,

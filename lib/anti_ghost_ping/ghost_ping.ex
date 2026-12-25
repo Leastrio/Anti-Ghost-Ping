@@ -37,7 +37,7 @@ defmodule AntiGhostPing.GhostPing do
       nil -> msg.channel_id
       id -> id
     end
-    Nostrum.Api.create_message(channel_id, embeds: [embed])
+    Nostrum.Api.Message.create(channel_id, embeds: [embed])
   end
 
   def maybe_channel_field(embed, config, msg) do

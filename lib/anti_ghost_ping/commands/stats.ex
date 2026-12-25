@@ -6,8 +6,12 @@ defmodule AntiGhostPing.Commands.Stats do
   def permissions, do: :noone
 
   def slash_command(interaction, _) do
-    Nostrum.Api.create_interaction_response!(interaction, %{type: 5})
-    top = :agp_guild_qlc.top(5)
+    :ok = Nostrum.Api.Interaction.create_response(interaction, %{type: 5})
+    top = Nostrum.Cache.GuildCache.fold([], fn guild, acc -> 
+      [{{guild.member_count || 0, guild.id}, guild} | acc]
+      |> Enum.sort(:desc)
+      |> Enum.take(5)
+    end)
 
     embed = %Nostrum.Struct.Embed{}
             |> put_color(16711712)

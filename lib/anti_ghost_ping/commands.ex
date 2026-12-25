@@ -49,13 +49,13 @@ defmodule AntiGhostPing.Commands do
 
     response = case reply do
       {:edit, {:debug_embeds, embeds}} -> 
-        Nostrum.Api.edit_interaction_response(interaction, build_interaction_reply({:content, "Sending embeds..."}))
+        Nostrum.Api.Interaction.edit_response(interaction, build_interaction_reply({:content, "Sending embeds..."}))
         Enum.each(embeds, fn e ->
-          Nostrum.Api.create_message(interaction.channel_id, embeds: [e])
+          Nostrum.Api.Message.create(interaction.channel_id, embeds: [e])
         end)
 
       {:edit, data} ->
-        Nostrum.Api.edit_interaction_response(interaction, build_interaction_reply(data))
+        Nostrum.Api.Interaction.edit_response(interaction, build_interaction_reply(data))
 
       data when is_list(data) ->
         Nostrum.Api.create_interaction_response(interaction, %{

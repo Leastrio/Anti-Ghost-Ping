@@ -22,10 +22,11 @@ defmodule AntiGhostPing.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:nostrum, github: "Kraigie/nostrum"},
+      {:nostrum, github: "Kraigie/nostrum", ref: "f29c5f525449f3c29dd791c1dbc7c1da9c6f4895"},
       {:ecto_sql, "~> 3.10"},
       {:postgrex, ">= 0.0.0"},
       {:nebulex, "~> 2.5"},
+      {:bandit, "~> 1.8"}
     ]
   end
 end

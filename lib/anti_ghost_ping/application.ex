@@ -7,10 +7,18 @@ defmodule AntiGhostPing.Application do
 
   @impl true
   def start(_type, _args) do
+    bot_options = %{
+      consumer: AntiGhostPing.Consumer,
+      intents: [:message_content, :guilds, :guild_messages],
+      shards: :auto,
+      wrapped_token: fn -> System.fetch_env!("BOT_TOKEN") end
+    }
+
     children = [
       AntiGhostPing.Repo,
       AntiGhostPing.Cache,
-      AntiGhostPing.Consumer
+      {Nostrum.Bot, bot_options},
+      {Bandit, plug: AntiGhostPing.Health, port: 8081, ip: {127, 0, 0, 1}}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

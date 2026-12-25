@@ -18,7 +18,7 @@ defmodule AntiGhostPing.Commands.Debug do
   def permissions, do: :everyone
 
   def slash_command(interaction, [%{value: server_id}]) do
-    Nostrum.Api.create_interaction_response!(interaction, %{type: 5})
+    :ok = Nostrum.Api.Interaction.create_response(interaction, %{type: 5})
 
     resp = case Integer.parse(server_id) do
       {guild_id, _} ->
@@ -110,7 +110,7 @@ defmodule AntiGhostPing.Commands.Debug do
   end
 
   def calc_channel_perms(guild) do
-    member = Nostrum.Api.get_guild_member!(guild.id, Nostrum.Cache.Me.get().id)
+    {:ok, member} = Nostrum.Api.Guild.member(guild.id, Nostrum.Cache.Me.get().id)
     base_perms = calc_base_perms(guild, member)
     if base_perms != :all do
       Enum.reduce(guild.channels, [], fn {_, channel}, acc -> 

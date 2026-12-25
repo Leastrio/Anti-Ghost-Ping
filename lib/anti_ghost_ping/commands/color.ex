@@ -76,7 +76,7 @@ defmodule AntiGhostPing.Commands.Color do
           ]
         }
       }
-      Nostrum.Api.create_interaction_response!(interaction, resp)
+      :ok = Nostrum.Api.Interaction.create_response(interaction, resp)
     end
   end
 end
